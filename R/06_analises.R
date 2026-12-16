@@ -36,6 +36,20 @@ res$regras_status <- list(
   n_inativos_3_1 = sum(a$INATIVO & a$CD_ULTIMO_DESPACHO == "3.1", na.rm = TRUE)
 )
 
+# --- Validação manual da amostra (portal do INPI, ver R/07) -------------------
+# status_ok/status_inpi foram preenchidos à mão; status_atual é o desta execução,
+# que já incorpora as regras corrigidas a partir das divergências encontradas.
+val <- read_csv2(ARQUIVO_VALIDACAO, col_types = cols(.default = "c")) %>%
+  left_join(a %>% select(NO_PEDIDO, status_atual = STATUS), by = "NO_PEDIDO")
+stopifnot(!anyNA(val$status_atual), !anyNA(val$universidade_ok), !anyNA(val$status_ok),
+          !anyNA(val$status_inpi))
+res$validacao <- list(
+  n = nrow(val),
+  universidade_ok = sum(val$universidade_ok == "S"),
+  status_ok_inicial = sum(val$status_ok == "S"),
+  status_ok_atual = sum(val$status_atual == val$status_inpi)
+)
+
 # --- Tabela 1: status jurídico ------------------------------------------------
 res$tab_status <- a %>%
   group_by(STATUS) %>%

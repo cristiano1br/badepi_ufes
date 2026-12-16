@@ -9,7 +9,7 @@ source("R/config.R")
 SEMENTE <- 20260217
 N_POR_STATUS <- 4
 N_DIVERGENTES <- 6
-arquivo <- "validacao/amostra_validacao_inpi.csv"
+arquivo <- ARQUIVO_VALIDACAO
 
 if (file.exists(arquivo)) {
   stop("Já existe ", arquivo, ". Apague-o manualmente para sortear de novo.")

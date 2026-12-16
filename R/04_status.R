@@ -1,7 +1,9 @@
 ##### 04 - Classificação do status jurídico de cada pedido
 #####
 ##### Os despachos de cada pedido são percorridos em ordem cronológica
-##### (DT_PUBLICACAO, NO_RPI). Cada código em ref/despachos_status.csv tem um efeito:
+##### (NO_RPI, DT_PUBLICACAO — ordena-se primeiro por NO_RPI porque a BADEPI v11
+##### grava o ano errado em RPIs da última semana de dezembro, ex.: RPI 2660 de
+##### 28/12/2021 registrada como 28/12/2022). Cada código em ref/despachos_status.csv tem um efeito:
 ##### - Concedido/Indeferido/Arquivado/Encerrado/Extinto: define o status;
 ##### - Reabre: anula a decisão anterior (recurso provido, desarquivamento,
 #####   restauração, decisão anulada) e o pedido volta a "Tramitação";
@@ -30,7 +32,7 @@ despacho <- ler_parquet("amostra_despacho") %>%
   mutate(DT_PUBLICACAO = as_date(dmy_hms(DT_PUBLICACAO, quiet = TRUE)),
          NO_RPI = as.integer(NO_RPI)) %>%
   left_join(codigos %>% select(CD_DESPACH_RPI = codigo, efeito), by = "CD_DESPACH_RPI") %>%
-  arrange(NO_PEDIDO, DT_PUBLICACAO, NO_RPI)
+  arrange(NO_PEDIDO, NO_RPI, DT_PUBLICACAO)
 stopifnot(!anyNA(despacho$DT_PUBLICACAO))
 
 # --- Máquina de estados -------------------------------------------------------

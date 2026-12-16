@@ -15,6 +15,8 @@ DIR_RAW    <- "data/data_raw"
 DIR_TIDY   <- "data/data_tidy"
 DIR_REF    <- "ref"
 DIR_OUTPUT <- "output"
+# Amostra conferida à mão no portal do INPI (sorteada por R/07, lida por R/06)
+ARQUIVO_VALIDACAO <- "validacao/amostra_validacao_inpi.csv"
 dir.create(DIR_TIDY,   showWarnings = FALSE, recursive = TRUE)
 dir.create(DIR_OUTPUT, showWarnings = FALSE, recursive = TRUE)
 
