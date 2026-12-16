@@ -10,3 +10,4 @@ paper/*_files/
 .quarto/
 referencias/
 .~lock.*#
+.licenses/

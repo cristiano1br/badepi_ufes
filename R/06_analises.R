@@ -220,10 +220,10 @@ rp_ <- function(per, r) res$regiao_periodo$pct[res$regiao_periodo$periodo == per
 tx_ <- function(r) res$taxas_regiao$concessao[res$taxas_regiao$Regiao == r]
 colunas <- list(
   "Conhecimento prévio" = c(
-    "Estudos de patentes universitárias, em geral de uma instituição ou região (Moraes et al., 2014; Ramos; Sartori, 2023; Senna; Oliveira Junior, 2024; Flôr; Silva, 2024)",
-    "Produção tecnológica concentrada no Sudeste (Mueller; Perucchi, 2014)",
-    "Indeferimentos de universidades motivados sobretudo por falta de atividade inventiva (Ferreira; Filgueiras, 2024)",
-    "Exame lento no INPI (backlog)"),
+    "Estudos universitários em geral locais/regionais (Ramos; Sartori, 2023; Senna; Oliveira Junior, 2024; Flôr; Silva, 2024; Couto Filho; Costa, 2025)",
+    "Assimetrias regionais e efeito do contexto local (Mueller; Perucchi, 2014; Acosta; Coronado; Martínez, 2012; Soares; Torkomian; Nagano, 2020; Araújo et al., 2026)",
+    "Tensão quantidade × qualidade, rigor farmacêutico e falhas de redação (Fisch; Block; Sandner, 2016; Sampat; Shadlen, 2017; Ferreira; Filgueiras, 2024)",
+    "Exame lento (backlog) e custos do atraso na transferência (Harhoff; Wagner, 2009; Tong et al., 2018; Farre-Mensa et al., 2020)"),
   "Lacunas" = c(
     "Visão nacional e de longo prazo do conjunto das universidades federais",
     "Situação jurídica apurada pela sequência de despachos, e não pelo último despacho",
