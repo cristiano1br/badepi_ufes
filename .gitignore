@@ -3,3 +3,10 @@ data/
 .RData
 .DS_Store
 .env
+output/
+paper/artigo.docx
+paper/resposta_pareceristas.docx
+paper/*_files/
+.quarto/
+referencias/
+.~lock.*#
