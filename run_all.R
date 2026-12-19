@@ -11,7 +11,8 @@ etapas <- c(
   "R/03_filtra_amostra.R",
   "R/04_status.R",
   "R/05_tabela_analitica.R",
-  "R/06_analises.R"
+  "R/06_analises.R",
+  "R/08_arquivos_editaveis.R"   # gráficos e tabelas editáveis para a diagramação
 )
 
 # Permite recomeçar de uma etapa: Rscript run_all.R 3

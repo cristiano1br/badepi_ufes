@@ -30,8 +30,10 @@ There are no tests. Correctness checks are `stopifnot()` assertions inside the s
   - `grafias_manuais.csv`: old names, typos and false positives; an empty `Sigla` means exclude.
   - `despachos_status.csv`: dispatch code → status effect. This table also generates the article's Quadro 1.
   - `campos_tecnologicos.csv`: the 35 WIPO fields, labelled as in the BADEPI dictionary.
+- `R/tabelas_artigo.R` (`elementos_artigo(res)`) holds the content, titles and source lines of Quadro 1, Tabelas 1–3 and Gráficos 1–2. Both `paper/artigo.qmd` and `R/08_arquivos_editaveis.R` use it, so change table content or captions there, not in the .qmd.
+- `R/08_arquivos_editaveis.R` (last step of `run_all.R`) writes the editable files the journal asks for to `output/editaveis/`: an Excel workbook with native charts linked to the cells, a PowerPoint with native charts, the tables in Word, and the 300 dpi PNGs.
 - `R/06_analises.R` saves every number the article cites into `output/resultados.rds`. `paper/artigo.qmd` only reads that file and formats values inline (pt-BR helpers `fn`/`fp`/`fa` in the setup chunk). **Never type a result number into the .qmd.** Add it to `res` in `06` and reference it inline.
-- `paper/resposta_pareceristas.qmd` is the response to the reviewers. It also reads `resultados.rds`, so its numbers follow the analysis. The synthesis figure (`figura_sintese.png`, built in `06`) hard-codes the literature citations in its first column; keep them in sync with the article's references.
+- `paper/resposta_pareceristas.qmd` is the response to the reviewers. It also reads `resultados.rds`, so its numbers follow the analysis.
 - `paper/template.docx` is the journal's original DOCX, used as the pandoc `reference-doc` for styles. `docs/` holds the previous, hand-built versions of the article.
 
 ## Key methodological rules (non-obvious, documented in the article)

@@ -10,7 +10,6 @@ Propriedade Industrial do INPI das Universidades Federais: análise patentométr
 
 ```sh
 Rscript run_all.R
-cd paper && quarto render artigo.qmd
 ```
 
 ## Estrutura
@@ -19,8 +18,9 @@ cd paper && quarto render artigo.qmd
 |---|---|
 | `R/config.R` | Parâmetros únicos (período, regras de natureza, data de referência) |
 | `R/01`–`R/06` | Pipeline: importação → identificação das universidades → recorte → status → tabela analítica → análises |
+| `R/08_arquivos_editaveis.R` | Gráficos e tabelas em formato editável (Excel e PowerPoint com gráficos nativos, Word) em `output/editaveis/` |
+| `R/tabelas_artigo.R` | Conteúdo, títulos e fontes das tabelas e gráficos, a partir de `output/resultados.rds` |
 | `R/07_amostra_validacao.R` | Sorteia (semente fixa) 30 pedidos para conferência manual no portal do INPI; fora do `run_all.R` |
 | `validacao/` | Planilha de validação manual (versionada; preencher as colunas finais) |
 | `ref/` | Tabelas de referência versionadas (universidades, grafias manuais, códigos de despacho, campos tecnológicos) |
-| `output/` | Saídas geradas (tabelas, figuras, auditorias, `resultados.rds`) |
-| `paper/artigo.qmd` | Artigo com todos os números calculados a partir de `output/resultados.rds` |
+| `output/` | Saídas geradas (tabelas, figuras, auditorias, `resultados.rds`, arquivos editáveis) |

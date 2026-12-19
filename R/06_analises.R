@@ -213,50 +213,6 @@ atual <- c("Total de pedidos" = res$n_total, pct_status, pct_reg,
 res$comparacao <- anterior %>% mutate(reproducao = round(unname(atual[indicador]), 2))
 write_csv(res$comparacao, file.path(DIR_OUTPUT, "comparacao_artigo_anterior.csv"))
 
-# --- Figura-síntese: conhecimento prévio -> lacunas -> contribuições ----------
-f1 <- function(x, d = 1) formatC(x, format = "f", digits = d, big.mark = ".", decimal.mark = ",")
-fi <- function(x) formatC(x, format = "d", big.mark = ".")
-rp_ <- function(per, r) res$regiao_periodo$pct[res$regiao_periodo$periodo == per & res$regiao_periodo$Regiao == r]
-tx_ <- function(r) res$taxas_regiao$concessao[res$taxas_regiao$Regiao == r]
-colunas <- list(
-  "Conhecimento prévio" = c(
-    "Estudos universitários em geral locais/regionais (Ramos; Sartori, 2023; Senna; Oliveira Junior, 2024; Flôr; Silva, 2024; Couto Filho; Costa, 2025)",
-    "Assimetrias regionais e efeito do contexto local (Mueller; Perucchi, 2014; Acosta; Coronado; Martínez, 2012; Soares; Torkomian; Nagano, 2020; Araújo et al., 2026)",
-    "Tensão quantidade × qualidade, rigor farmacêutico e falhas de redação (Fisch; Block; Sandner, 2016; Sampat; Shadlen, 2017; Ferreira; Filgueiras, 2024)",
-    "Exame lento (backlog) e custos do atraso na transferência (Harhoff; Wagner, 2009; Tong et al., 2018; Farre-Mensa et al., 2020)"),
-  "Lacunas" = c(
-    "Visão nacional e de longo prazo do conjunto das universidades federais",
-    "Situação jurídica apurada pela sequência de despachos, e não pelo último despacho",
-    "Diferenças regionais controladas por campo tecnológico e ano de depósito",
-    "Rotina aberta e reprodutível a partir dos microdados"),
-  "Contribuições deste estudo" = c(
-    paste0(fi(res$n_total), " pedidos de ", res$n_universidades, " universidades federais (", res$meta$ano_inicio, "–", res$meta$ano_fim, "), com código reprodutível"),
-    paste0("Nordeste passa de ", f1(rp_("2000-2009", "Nordeste")), "% para ", f1(rp_("2017-2024", "Nordeste")), "% dos depósitos (2000–2009 → 2017–2024)"),
-    paste0("Concessão entre pedidos decididos: Sudeste ", f1(tx_("Sudeste")), "% × Nordeste ", f1(tx_("Nordeste")),
-           "%; chances ", f1(res$or_sudeste_nordeste["or"]), " vezes maiores no Sudeste, com controles"),
-    paste0("Ciências da vida lideram os depósitos, mas Produtos farmacêuticos tem só ",
-           f1(res$indef_campo$pct_concedido[res$indef_campo$Campo == "Produtos farmacêuticos"]), "% de concessão"),
-    paste0(f1(res$arq_motivo$pct[res$arq_motivo$motivo == "exigencia"]), "% dos arquivamentos por exigência não cumprida")))
-larg <- 3.1; gap <- 0.55; alt_item <- 0.84
-caixas <- imap_dfr(colunas, function(itens, titulo) {
-  k <- match(titulo, names(colunas)); x0 <- (k - 1) * (larg + gap)
-  tibble(coluna = titulo, k = k, x0 = x0, i = seq_along(itens),
-         texto = str_wrap(itens, 38), y1 = -(seq_along(itens) - 1) * alt_item, y0 = y1 - alt_item + 0.1)
-})
-cab <- tibble(coluna = names(colunas), k = seq_along(colunas), x0 = (k - 1) * (larg + gap))
-cores_col <- c("#E8EEF6", "#FBEFE3", "#E4F2EA"); bordas_col <- c("#0072B2", "#D55E00", "#009E73")
-setas <- tibble(x = cab$x0[1:2] + larg + 0.06, xend = cab$x0[2:3] - 0.06, y = -1.6, yend = -1.6)
-g3 <- ggplot() +
-  geom_rect(data = caixas, aes(xmin = x0, xmax = x0 + larg, ymin = y0, ymax = y1, fill = factor(k), colour = factor(k)),
-            linewidth = 0.4) +
-  geom_text(data = caixas, aes(x = x0 + 0.08, y = (y0 + y1) / 2, label = texto), hjust = 0, size = 2.35, lineheight = 0.9) +
-  geom_text(data = cab, aes(x = x0 + larg / 2, y = 0.32, label = coluna, colour = factor(k)), fontface = "bold", size = 3.4) +
-  geom_segment(data = setas, aes(x = x, xend = xend, y = y, yend = yend),
-               arrow = arrow(length = unit(0.25, "cm"), type = "closed"), linewidth = 0.8, colour = "grey35") +
-  scale_fill_manual(values = cores_col, guide = "none") + scale_colour_manual(values = bordas_col, guide = "none") +
-  coord_cartesian(clip = "off") + theme_void() + theme(plot.margin = margin(8, 8, 8, 8))
-ggsave(file.path(DIR_OUTPUT, "figuras", "figura_sintese.png"), g3, width = 7.5, height = 4.6, dpi = 300, bg = "white")
-
 saveRDS(res, file.path(DIR_OUTPUT, "resultados.rds"))
 print(res$comparacao)
 message("Qui-quadrado: ", round(res$qui$statistic, 2), " | logit n = ", res$logit_n)

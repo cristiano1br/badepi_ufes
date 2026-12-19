@@ -4,9 +4,9 @@ data/
 .DS_Store
 .env
 output/
-paper/artigo.docx
-paper/resposta_pareceristas.docx
-paper/*_files/
+# artigo e versões do manuscrito ficam só na máquina local
+paper/
+docs/
 .quarto/
 referencias/
 .~lock.*#
